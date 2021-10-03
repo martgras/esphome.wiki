@@ -8,3 +8,6 @@ Modbus devices:
 
 [Heidelberg-Wallbox](Heidelberg-Wallbox)
 
+[Carlo-Gavazzi-EM340](Carlo-Gavazzi-EM340)
+
+
