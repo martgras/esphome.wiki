@@ -1,6 +1,6 @@
 Welcome to the modbus esphome wiki!
 
-Feel free to contribute your own modbus configuations to this Wiki
+Feel free to contribute your own modbus configurations to this Wiki
 
 Modbus devices:
 
