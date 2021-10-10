@@ -11,7 +11,7 @@ external_components:
 
 substitutions:
   updates: 60s
-  dev: solarstation
+  dev: em340meter
 
 esphome:
   name: ${dev}
@@ -34,7 +34,7 @@ modbus_controller:
   modbus_id: em340_modbus
   command_throttle: 500ms
   id: em340
-  update_interval: never
+  update_interval: ${updates}
   address: 0x0001
   
 sensor:
@@ -133,7 +133,6 @@ sensor:
     platform: modbus_controller  
     name: "${dev} Ampere L2"
     address: 0x000E
-    offset: 28
     register_count: 2
     unit_of_measurement: "A"
     register_type: read
