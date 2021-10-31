@@ -12,4 +12,4 @@ Modbus devices:
 
 [SDM120M](SDM120M)
 
-[MC2420/30/40/50N10 MPPT Solar Charge Controller]
+[MC2420/30/40/50N10 MPPT Solar Charge Controller](MC24xx)
