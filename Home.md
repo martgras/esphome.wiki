@@ -10,4 +10,6 @@ Modbus devices:
 
 [Carlo-Gavazzi-EM340](Carlo-Gavazzi-EM340)
 
+[SDM120M](SDM120M)
+
 
