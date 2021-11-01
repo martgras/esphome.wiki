@@ -1,6 +1,6 @@
 MPPT Solar Charge Controller MC2420/30/40/50N10
 
-This device can be connected directly to the esp TX/RX pins without using a RS323/RS485  adapter using the RS232 or the TTL interface.
+This device can be connected directly to the esp TX/RX pins without using a RS232/RS485  adapter using the RS232 or the TTL interface.
 Signal level is 3.3V 
 
 Ref: https://www.srnesolar.com/product/mppt-solar-charge-controller-ml4860-2
