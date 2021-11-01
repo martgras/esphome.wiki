@@ -1,13 +1,3 @@
-MPPT Solar Charge Controller MC2420/30/40/50N10
-
-This device can be connected directly to the esp TX/RX pins without using a RS323/RS485  adapter using the RS232 or the TTL interface.
-Signal level is 3.3V 
-
-Ref: https://www.srnesolar.com/product/mppt-solar-charge-controller-ml4860-2
-
-Kudos to @phpphph for testing the configuration
-
-```yaml
 substitutions:
   updates: 60s
   unique_id: solarstation
@@ -77,7 +67,7 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: mcp2420
-    name: "Battery Power SOC"
+    name: "Battery SOC"
     address: 0x100
     bitmask: 0x00FF
     unit_of_measurement: "%"
@@ -89,6 +79,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: mcp2420
     name: "Battery Voltage"
+    id: battery_voltage
     address: 0x101
     unit_of_measurement: "V"
     register_type: holding
@@ -100,6 +91,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: mcp2420
     name: "recharging current"
+    id: charging_current
     address: 0x102
     unit_of_measurement: "A"
     register_type: holding
@@ -184,6 +176,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: mcp2420
     name: "Solar Power"
+    id: solar_power
     address: 0x109
     unit_of_measurement: "W"
     register_type: holding
@@ -192,7 +185,7 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: mcp2420
-    name: "Lowest Battery Volatage today"
+    name: "Lowest Battery Voltage today"
     address: 0x10B
     unit_of_measurement: "V"
     register_type: holding
@@ -348,4 +341,10 @@ sensor:
     value_type: U_DWORD
     accuracy_decimals: 0
     unit_of_measurement: "W"
-```
+
+  ## Calculate Conversion efficiency
+  - platform: template
+    name: "Conversion efficiency"
+    lambda: "return  100.0f * id(solar_power).state /  (id(battery_voltage).state * id(charging_current).state);"
+    unit_of_measurement: "%"
+    update_interval: ${updates}
