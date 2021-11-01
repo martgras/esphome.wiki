@@ -1,3 +1,13 @@
+MPPT Solar Charge Controller MC2420/30/40/50N10
+
+This device can be connected directly to the esp TX/RX pins without using a RS323/RS485  adapter using the RS232 or the TTL interface.
+Signal level is 3.3V 
+
+Ref: https://www.srnesolar.com/product/mppt-solar-charge-controller-ml4860-2
+
+Kudos to @phpphph for testing the configuration
+
+```yaml
 substitutions:
   updates: 60s
   unique_id: solarstation
@@ -348,3 +358,4 @@ sensor:
     lambda: "return  100.0f * id(solar_power).state /  (id(battery_voltage).state * id(charging_current).state);"
     unit_of_measurement: "%"
     update_interval: ${updates}
+```
