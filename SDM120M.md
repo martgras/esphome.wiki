@@ -3,6 +3,11 @@ Single-Phase Multifunction DIN rail Meter
 
 Ref: https://bg-etech.de/download/manual/SDM120CT-Modbus.pdf
 
+I'm using ESP32 when possible because they have 3 uarts and can use serial logging together with a modbus adapter. 
+On ESP 8266 Software Serial can be used but may loose received data if other components spend a lot of time on loop()
+
+See [Configuration for ESP01](SDM120M-ESP01) for an ESP8266 example 
+
 ```yaml
 substitutions:
   updates: 30s
