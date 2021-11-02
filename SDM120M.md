@@ -72,7 +72,7 @@ sensor:
     id: reactive_power
     name: "Reactive power"
     address: 24
-    unit_of_measurement: "W"
+    unit_of_measurement: "VAR"
     register_type: "read"
     value_type: FP32
     accuracy_decimals: 1
@@ -120,7 +120,7 @@ sensor:
     address: 76
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: kVArh
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -129,7 +129,7 @@ sensor:
     address: 78
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: kVArh
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -219,6 +219,6 @@ sensor:
     address: 344
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: kVArh
     accuracy_decimals: 1
 ```
