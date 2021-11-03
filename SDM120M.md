@@ -74,10 +74,20 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: sdm
+    id: apparent_power
+    name: "Apparent power"
+    address: 18
+    unit_of_measurement: "VA"
+    register_type: "read"
+    value_type: FP32
+    accuracy_decimals: 1
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm
     id: reactive_power
     name: "Reactive power"
     address: 24
-    unit_of_measurement: "VAR"
+    unit_of_measurement: "VAr"
     register_type: "read"
     value_type: FP32
     accuracy_decimals: 1
@@ -90,6 +100,16 @@ sensor:
     register_type: "read"
     value_type: FP32
     accuracy_decimals: 1
+
+  - platform: modbus_controller
+    modbus_controller_id: sdm
+    id: phase_angle
+    name: "Phase angle"
+    address: 36
+    register_type: "read"
+    value_type: FP32
+    unit_of_measurement: "°"
+    accuracy_decimals: 1 
 
   - platform: modbus_controller
     modbus_controller_id: sdm
@@ -143,7 +163,7 @@ sensor:
     address: 84
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: W
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -152,7 +172,7 @@ sensor:
     address: 86
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: W
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -161,7 +181,7 @@ sensor:
     address: 88
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: W
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -170,7 +190,7 @@ sensor:
     address: 90
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: W
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -179,7 +199,7 @@ sensor:
     address: 92
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: W
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -188,7 +208,7 @@ sensor:
     address: 94
     register_type: "read"
     value_type: FP32
-    unit_of_measurement: kWh
+    unit_of_measurement: W
     accuracy_decimals: 1
 
   - platform: modbus_controller
@@ -226,4 +246,7 @@ sensor:
     value_type: FP32
     unit_of_measurement: kVArh
     accuracy_decimals: 1
+
+web_server:
+  port: 80
 ```
