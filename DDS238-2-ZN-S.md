@@ -2,7 +2,7 @@ DDS238-2 ZN/S Single-Phase Multifunction DIN rail Meter
 
 http://www.chinaenergymeter.com/products/DDS238-2-ZN-S-RS485-D1205.pdf
 
-Esp8266 + MAX485 module (with DE,RE pins), DE and RE pins, connected together, to flow_control_pin: 5 
+Esp8266 + MAX485 module (with DE,RE pins), DE and RE pins, connected together, to flow_control_pin: 5.
 RX, TX  to DI DO
 
 Modbus registers:
